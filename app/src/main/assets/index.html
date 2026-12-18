@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مكسب بلس</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#0b1220;
+ color:white;
+ font-family:Arial,Tahoma;
+}
+header{
+ background:#151f31;
+ padding:25px;
+ color:#ffc857;
+ font-size:25px;
+ font-weight:bold;
+}
+main{padding:18px}
+.welcome{
+ background:#243b5b;
+ padding:20px;
+ border-radius:16px;
+ margin-bottom:20px;
+}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+button{
+ background:#ffc857;
+ border:0;
+ padding:15px;
+ border-radius:12px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.tile{
+ background:#151f31;
+ color:white;
+ min-height:110px;
+ border:1px solid #34445d;
+}
+section{
+ display:none;
+ background:#151f31;
+ padding:18px;
+ margin-top:15px;
+ border-radius:15px;
+}
+h3{color:#ffc857}
+input{
+ width:100%;
+ padding:13px;
+ margin:10px 0;
+ border-radius:8px;
+ border:1px solid #52627b;
+ background:#0b1220;
+ color:white;
+ font-size:16px;
+}
+.result{color:#35c98a;margin-top:12px}
+.ad{
+ margin-top:20px;
+ padding:15px;
+ border:1px dashed #52627b;
+ text-align:center;
+ color:#a9b5c8;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#a9b5c8;
+}
+</style>
+</head>
+
+<body>
+
+<header>✦ مكسب بلس</header>
+
+<main>
+
+<div class="welcome">
+<h2>أهلاً بيك 👋</h2>
+<p>أدوات مفيدة وتحديات ممتعة ونصائح للتوفير.</p>
+</div>
+
+<div class="grid">
+
+<button class="tile" onclick="show('calc')">
+🧮<br>حاسبة الخصم
+</button>
+
+<button class="tile" onclick="show('quiz')">
+🧠<br>اختبر معلوماتك
+</button>
+
+<button class="tile" onclick="show('save')">
+💡<br>نصائح التوفير
+</button>
+
+<button class="tile" onclick="show('offers')">
+🏷️<br>العروض
+</button>
+
+</div>
+
+<section id="calc">
+<h3>حاسبة الخصم</h3>
+<input id="price" type="number" placeholder="السعر الأصلي">
+<input id="discount" type="number" placeholder="نسبة الخصم">
+<button onclick="calc()">احسب</button>
+<div id="calcResult" class="result"></div>
+</section>
+
+<section id="quiz">
+<h3>سؤال اليوم</h3>
+<p>10% من 200 جنيه يساوي كام؟</p>
+<input id="answer" type="number" placeholder="إجابتك">
+<button onclick="quiz()">تحقق</button>
+<div id="quizResult" class="result"></div>
+</section>
+
+<section id="save">
+<h3>نصائح التوفير</h3>
+<p>قارن الأسعار قبل الشراء.</p>
+<p>حدد ميزانية أسبوعية.</p>
+<p>سجل مصروفاتك اليومية.</p>
+</section>
+
+<section id="offers">
+<h3>العروض والخصومات</h3>
+<p>سيتم إضافة عروض موثوقة بعد التحقق منها.</p>
+<p>احذر من العروض الوهمية ولا تشارك بياناتك البنكية.</p>
+</section>
+
+<div class="ad">
+مساحة إعلانية تجريبية
+</div>
+
+</main>
+
+<footer>مكسب بلس © 2026</footer>
+
+<script>
+function show(id){
+ document.querySelectorAll('section').forEach(
+  x=>x.style.display='none'
+ );
+ document.getElementById(id).style.display='block';
+}
+
+function calc(){
+ let p=Number(document.getElementById('price').value);
+ let d=Number(document.getElementById('discount').value);
+ let r=document.getElementById('calcResult');
+
+ if(p<=0 || d<0 || d>100){
+  r.textContent='أدخل بيانات صحيحة';
+  return;
+ }
+
+ let total=p-(p*d/100);
+ r.textContent='السعر بعد الخصم: '+total.toFixed(2)+' جنيه';
+}
+
+function quiz(){
+ let a=Number(document.getElementById('answer').value);
+ document.getElementById('quizResult').textContent=
+ a===20?'إجابة صحيحة! ممتاز 👏':'حاول مرة أخرى. الإجابة 20';
+}
+</script>
+
+</body>
+  </html>
